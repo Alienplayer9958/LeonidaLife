@@ -1,0 +1,121 @@
+﻿@model IEnumerable<LeonidaLife.Models.LeonidaActivity>
+
+@{
+    ViewData["Title"] = "Explore Activities";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/activity-view.css" asp-append-version="true" />
+}
+
+<div class="activities-page">
+
+    <section class="activities-header">
+        <div>
+            <span class="activities-eyebrow">EXPERIENCE LEONIDA</span>
+            <h1>Explore <span>Activities</span></h1>
+            <p>Discover experiences, challenges, and things to do throughout Leonida.</p>
+        </div>
+
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a asp-action="Create" class="btn btn-primary">+ Add Activity</a>
+        }
+        else
+        {
+            <span class="activities-login-note">You must be logged in to add activities.</span>
+        }
+    </section>
+
+    <section class="activities-content">
+
+        @if (Model.Any())
+        {
+            <div class="activities-grid">
+
+                @foreach (var item in Model)
+                {
+                    <article class="activity-card">
+
+                        @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
+                        {
+                            <div class="activity-card-image">
+                                <img src="@item.ImageUrl"
+                                     alt="@item.Name"
+                                     loading="lazy" />
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="activity-card-image activity-card-image-placeholder">
+                                <span>LEONIDA EXPERIENCE</span>
+                            </div>
+                        }
+
+                        <div class="activity-card-accent"></div>
+
+                        <div class="activity-card-content">
+
+                            <span class="activity-card-label">LEONIDA EXPERIENCE</span>
+
+                            <h2>@item.Name</h2>
+
+                            <p class="activity-description">@item.Description</p>
+
+                            <div class="activity-card-information">
+                                <div>
+                                    <span>DIFFICULTY</span>
+                                    <strong>@item.Difficulty</strong>
+                                </div>
+
+                                <div>
+                                    <span>LOCATION</span>
+                                    @if (item.Location != null)
+                                    {
+                                        <strong>@item.Location.Name</strong>
+                                    }
+                                    else
+                                    {
+                                        <strong>Not assigned</strong>
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="activity-card-actions">
+
+                                <a asp-action="Details"
+                                   asp-route-id="@item.ActivityID"
+                                   class="activity-details-link">
+                                    View Activity →
+                                </a>
+
+                                @if (User.Identity?.IsAuthenticated == true)
+                                {
+                                    <div class="activity-management-links">
+                                        <a asp-action="Edit"
+                                           asp-route-id="@item.ActivityID">Edit</a>
+
+                                        <a asp-action="Delete"
+                                           asp-route-id="@item.ActivityID">Delete</a>
+                                    </div>
+                                }
+
+                            </div>
+
+                        </div>
+                    </article>
+                }
+
+            </div>
+        }
+        else
+        {
+            <div class="activity-empty-state">
+                <h2>No activities yet</h2>
+                <p>Activities will appear here once they have been added.</p>
+            </div>
+        }
+
+    </section>
+
+</div>

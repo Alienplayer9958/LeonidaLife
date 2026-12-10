@@ -1,0 +1,231 @@
+﻿
+/* =====================================
+   LEONIDA LIFE - HOMEPAGE
+===================================== */
+
+/* HERO SECTION */
+
+.hero-section {
+    min-height: 620px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 80px 9%;
+    overflow: hidden;
+    background: linear-gradient( 90deg, rgba(32, 38, 48, 0.82), rgba(48, 38, 56, 0.42), rgba(48, 38, 56, 0.05) ), linear-gradient( 0deg, rgba(32, 38, 48, 0.35), transparent 45% ), url('/images/leonida-hero.jpg');
+    background-size: cover;
+    background-position: center;
+    background-color: var(--sunset-orange);
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient( 135deg, rgba(244, 125, 181, 0.20), rgba(101, 214, 208, 0.10), transparent 65% );
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 650px;
+}
+
+.hero-eyebrow {
+    color: var(--tropical-aqua);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.hero-content h1 {
+    color: #FFFFFF;
+    font-size: clamp(55px, 8vw, 100px);
+    line-height: 0.95;
+    font-weight: 900;
+    margin: 25px 0;
+    letter-spacing: -3px;
+    text-shadow: 0 4px 20px rgba(32, 38, 48, 0.35);
+}
+
+    .hero-content h1 span {
+        color: var(--vice-pink);
+        text-shadow: 0 0 25px rgba(244, 125, 181, 0.4);
+    }
+
+.hero-content p {
+    color: #FFFFFF;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 520px;
+    text-shadow: 0 2px 8px rgba(32, 38, 48, 0.45);
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.hero-location {
+    position: absolute;
+    right: 5%;
+    bottom: 45px;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 12px;
+    letter-spacing: 5px;
+    text-shadow: 0 2px 8px rgba(32, 38, 48, 0.5);
+}
+
+/* HOMEPAGE CONTENT */
+
+.home-content {
+    padding-top: 85px;
+    padding-bottom: 60px;
+}
+
+.section-heading {
+    margin-bottom: 35px;
+}
+
+    .section-heading > span {
+        color: #D85E96;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+    }
+
+    .section-heading h2 {
+        color: var(--deep-purple);
+        font-size: 36px;
+        margin: 12px 0;
+        font-weight: 800;
+    }
+
+    .section-heading p {
+        color: var(--text-muted);
+    }
+
+/* FEATURE CARDS */
+
+.home-feature {
+    display: block;
+    height: 100%;
+    min-height: 230px;
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    text-decoration: none;
+    box-shadow: var(--shadow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+    .home-feature:hover {
+        transform: translateY(-6px);
+        border-color: var(--vice-pink);
+        box-shadow: 0 10px 25px rgba(48, 38, 56, 0.15);
+    }
+
+.feature-number {
+    color: #D85E96;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.home-feature h3 {
+    color: var(--deep-purple);
+    font-size: 19px;
+    letter-spacing: 1px;
+    font-weight: 800;
+}
+
+.home-feature p {
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 15px 0;
+}
+
+.home-feature > span {
+    color: #279D9A;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .hero-section {
+        min-height: 550px;
+        padding: 65px 7%;
+    }
+
+    .hero-content h1 {
+        font-size: 58px;
+    }
+
+    .hero-content p {
+        font-size: 15px;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+}
+
+
+/* HOMEPAGE FEATURE CARD IMAGES */
+
+.home-feature {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 300px;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    isolation: isolate;
+}
+
+    .home-feature::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient( 180deg, rgba(48, 38, 56, 0.20), rgba(48, 38, 56, 0.90) );
+        z-index: -1;
+        transition: background 0.3s ease;
+    }
+
+    .home-feature:hover {
+        transform: translateY(-5px);
+    }
+
+.home-feature-locations {
+    background-image: url("/images/citySkylineFromWater.jpg");
+}
+
+.home-feature-categories {
+    background-image: url("/images/skyPicture.jpg");
+}
+
+.home-feature-activities {
+    background-image: url("/images/beachChairs.jpg");
+}
+
+.home-feature-weapons {
+    background-image: url("/images/pistolAndMag.jpg");
+}
+
+.home-feature h3,
+.home-feature p,
+.home-feature span,
+.home-feature .feature-number {
+    color: #FFFFFF;
+}

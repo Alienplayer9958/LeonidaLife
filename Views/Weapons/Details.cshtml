@@ -1,0 +1,106 @@
+﻿@model LeonidaLife.Models.Weapon
+
+@{
+    ViewData["Title"] = "Weapon Details";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/weapon-view.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/location-details.css" asp-append-version="true" />
+}
+
+<div class="location-details-page weapon-details-page">
+
+    <div class="location-form-header">
+        <span class="location-details-eyebrow">LEONIDA ARSENAL</span>
+        <h1>@Model.Name</h1>
+        <p>Weapon profile and performance specifications.</p>
+    </div>
+
+    <section class="weapon-profile">
+
+        <div class="weapon-profile-image">
+            @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+            {
+                <img src="@Model.ImageUrl" alt="@Model.Name" />
+            }
+            else
+            {
+                <div class="weapon-image-placeholder">
+                    <span>LEONIDA ARSENAL</span>
+                    <strong>@Model.Name</strong>
+                </div>
+            }
+        </div>
+
+        <div class="weapon-profile-content">
+
+            <span class="weapon-card-label">WEAPON PROFILE</span>
+            <h2>@Model.Name</h2>
+
+            <span class="weapon-profile-type">@Model.WeaponType</span>
+
+            <div class="weapon-profile-description">
+                <h3>Description</h3>
+                <p>@Model.Description</p>
+            </div>
+
+            <div class="weapon-profile-ratings">
+                <h3>Performance Ratings</h3>
+
+                <div class="weapon-rating">
+                    <div class="weapon-rating-heading">
+                        <span>Damage</span>
+                        <strong>@Model.DamageRating / 100</strong>
+                    </div>
+                    <div class="weapon-rating-track">
+                        <div class="weapon-rating-fill damage-fill"
+                             style="width: @Model.DamageRating%">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="weapon-rating">
+                    <div class="weapon-rating-heading">
+                        <span>Accuracy</span>
+                        <strong>@Model.AccuracyRating / 100</strong>
+                    </div>
+                    <div class="weapon-rating-track">
+                        <div class="weapon-rating-fill accuracy-fill"
+                             style="width: @Model.AccuracyRating%">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="weapon-rating">
+                    <div class="weapon-rating-heading">
+                        <span>Fire Rate</span>
+                        <strong>@Model.FireRateRating / 100</strong>
+                    </div>
+                    <div class="weapon-rating-track">
+                        <div class="weapon-rating-fill firerate-fill"
+                             style="width: @Model.FireRateRating%">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="weapon-profile-actions">
+        <a asp-action="Index" class="btn btn-secondary">Back to Weapons</a>
+
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a asp-action="Edit"
+               asp-route-id="@Model.WeaponID"
+               class="btn btn-primary">
+                Edit Weapon
+            </a>
+        }
+    </div>
+
+</div>

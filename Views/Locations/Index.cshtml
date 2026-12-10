@@ -1,0 +1,196 @@
+﻿@model LeonidaLife.Data.PaginatedList<LeonidaLife.Models.Location>
+
+@{
+    ViewData["Title"] = "Explore Leonida";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/location-view.css" asp-append-version="true" />
+}
+
+<div class="locations-page">
+
+    <!-- PAGE HEADER -->
+    <section class="locations-header">
+        <div class="locations-header-content">
+            <span class="locations-eyebrow">DISCOVER THE SUNSHINE STATE</span>
+            <h1>Explore <span>Leonida</span></h1>
+            <p>
+                Discover the places, neighborhoods, and hidden destinations
+                waiting to be explored. You must be logged in to add a location.
+            </p>
+        </div>
+
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a asp-action="Create" class="btn btn-primary">
+                + Add Location
+            </a>
+        }
+    </section>
+
+    <!-- INTERACTIVE MAP -->
+    <section class="location-map-section">
+        <div class="location-map-heading">
+            <div>
+                <span class="locations-eyebrow">EXPLORE THE WORLD</span>
+                <h2>Leonida Interactive Map</h2>
+                <p>Discover locations, activities, and points of interest across Leonida.</p>
+            </div>
+
+            <span class="map-tag">INTERACTIVE MAP</span>
+        </div>
+
+        <div class="location-map-frame">
+            <iframe src="https://fbritoferreira.github.io/gta6/?embed=1&style=day"
+                    title="Interactive Leonida map"
+                    loading="lazy"
+                    allowfullscreen>
+            </iframe>
+        </div>
+
+        <p class="map-attribution">
+            Map data from
+            <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">
+                Open GTA 6 Map
+            </a>
+            — licensed under
+            <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">
+                CC BY 4.0
+            </a>.
+        </p>
+    </section>
+
+    <!-- SEARCH AND SORT -->
+    <section class="location-search-panel">
+        <form asp-action="Index" method="get" class="location-search-form">
+            <input type="text"
+                   name="searchString"
+                   value="@ViewData["CurrentFilter"]"
+                   class="form-control"
+                   placeholder="Search locations, regions, or descriptions..." />
+
+            <button type="submit" class="btn btn-primary">Search</button>
+
+            <a asp-action="Index" class="btn btn-secondary">Clear</a>
+        </form>
+
+        <div class="location-sort-options">
+            <span>Sort by:</span>
+
+            <a asp-action="Index"
+               asp-route-sortOrder="@ViewData["NameSortParm"]"
+               asp-route-searchString="@ViewData["CurrentFilter"]">Name</a>
+
+            <a asp-action="Index"
+               asp-route-sortOrder="@ViewData["RegionSortParm"]"
+               asp-route-searchString="@ViewData["CurrentFilter"]">Region</a>
+
+            <a asp-action="Index"
+               asp-route-sortOrder="@ViewData["CategorySortParm"]"
+               asp-route-searchString="@ViewData["CurrentFilter"]">Category</a>
+        </div>
+    </section>
+
+    <!-- LOCATION CARDS -->
+    <section class="location-results">
+
+        @if (Model.Any())
+        {
+            <div class="location-grid">
+
+                @foreach (var location in Model)
+                {
+                    <article class="location-card">
+
+                        @if (!string.IsNullOrWhiteSpace(location.ImageUrl))
+                        {
+                            <div class="location-card-image">
+                                <img src="@location.ImageUrl"
+                                     alt="@location.Name"
+                                     loading="lazy" />
+                                <span class="location-region">@location.Region</span>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="location-card-image location-image-placeholder">
+                                <span class="location-region">@location.Region</span>
+                                <span class="location-placeholder-text">LEONIDA</span>
+                            </div>
+                        }
+
+                        <div class="location-card-content">
+                            <span class="location-category">
+                                @(location.Category?.Name ?? "Uncategorized")
+                            </span>
+
+                            <h2>@location.Name</h2>
+
+                            <p>@location.Description</p>
+
+                            <div class="location-card-actions">
+                                <a asp-action="Details"
+                                   asp-route-id="@location.LocationID"
+                                   class="location-details-link">
+                                    Explore Location →
+                                </a>
+
+                                @if (User.Identity?.IsAuthenticated == true)
+                                {
+                                    <div class="location-management-links">
+                                        <a asp-action="Edit"
+                                           asp-route-id="@location.LocationID">Edit</a>
+
+                                        <a asp-action="Delete"
+                                           asp-route-id="@location.LocationID">Delete</a>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </article>
+                }
+
+            </div>
+        }
+        else
+        {
+            <div class="location-empty-state">
+                <h2>No destinations found</h2>
+                <p>Try another search or clear your filters.</p>
+                <a asp-action="Index" class="btn btn-primary">View All Locations</a>
+            </div>
+        }
+
+    </section>
+
+    <!-- PAGINATION -->
+    <div class="location-pagination">
+        <span>Page @Model.PageIndex of @Model.TotalPages</span>
+
+        <div class="location-pagination-buttons">
+            @if (Model.HasPreviousPage)
+            {
+                <a asp-action="Index"
+                   asp-route-pageNumber="@(Model.PageIndex - 1)"
+                   asp-route-searchString="@ViewData["CurrentFilter"]"
+                   asp-route-sortOrder="@ViewData["CurrentSort"]"
+                   class="btn btn-outline-primary">
+                    ← Previous
+                </a>
+            }
+
+            @if (Model.HasNextPage)
+            {
+                <a asp-action="Index"
+                   asp-route-pageNumber="@(Model.PageIndex + 1)"
+                   asp-route-searchString="@ViewData["CurrentFilter"]"
+                   asp-route-sortOrder="@ViewData["CurrentSort"]"
+                   class="btn btn-outline-primary">
+                    Next →
+                </a>
+            }
+        </div>
+    </div>
+
+</div>

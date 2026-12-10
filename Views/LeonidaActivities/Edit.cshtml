@@ -1,0 +1,98 @@
+﻿@model LeonidaLife.Models.LeonidaActivity
+
+@{
+    ViewData["Title"] = "Edit Activity";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/activity-view.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/location-details.css" asp-append-version="true" />
+}
+
+<div class="location-details-page">
+
+    <div class="location-form-header">
+        <span class="location-details-eyebrow">EXPERIENCE LEONIDA</span>
+        <h1>Edit Activity</h1>
+        <p>Update the information for this Leonida experience.</p>
+    </div>
+
+    <section class="location-form-panel">
+
+        <div class="location-form-heading">
+            <h2>Activity Information</h2>
+            <p>Make changes to the activity details below.</p>
+        </div>
+
+        <form asp-action="Edit" method="post">
+
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+            <input type="hidden" asp-for="ActivityID" />
+
+            <div class="location-form-group">
+                <label asp-for="Name">Activity Name</label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="location-form-group">
+                <label asp-for="Description">Description</label>
+                <textarea asp-for="Description"
+                          class="form-control location-description-input"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="location-form-group">
+                <label asp-for="ImageUrl">Activity Image</label>
+
+                @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+                {
+                    <div class="activity-edit-image-preview">
+                        <img src="@Model.ImageUrl" alt="Current activity image" />
+                    </div>
+                }
+
+                <input asp-for="ImageUrl"
+                       class="form-control"
+                       placeholder="/images/viceBeachSign.jpg" />
+                <small>Enter the path to an image inside your wwwroot folder. Example: /images/camera.jpg</small>
+                <span asp-validation-for="ImageUrl" class="text-danger"></span>
+            </div>
+
+            <div class="location-form-group">
+                <label asp-for="Difficulty">Difficulty</label>
+                <select asp-for="Difficulty" class="form-select">
+                    <option value="Easy">Easy</option>
+                    <option value="Moderate">Moderate</option>
+                    <option value="Hard">Hard</option>
+                    <option value="Extreme">Extreme</option>
+                </select>
+                <span asp-validation-for="Difficulty" class="text-danger"></span>
+            </div>
+
+            <div class="location-form-group">
+                <label asp-for="LocationID">Associated Location</label>
+                <select asp-for="LocationID"
+                        class="form-select"
+                        asp-items="ViewBag.LocationID">
+                    <option value="">Select a location</option>
+                </select>
+                <span asp-validation-for="LocationID" class="text-danger"></span>
+            </div>
+
+            <div class="location-form-actions">
+                <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </div>
+
+        </form>
+
+    </section>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,103 @@
+﻿@model LeonidaLife.Models.Weapon
+
+@{
+    ViewData["Title"] = "Add Weapon";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/weapon-view.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/location-details.css" asp-append-version="true" />
+}
+
+<div class="location-details-page weapon-form-page">
+
+    <div class="location-form-header">
+        <span class="location-details-eyebrow">LEONIDA ARSENAL</span>
+        <h1>Add a New Weapon</h1>
+        <p>Add a weapon and its performance ratings to the catalog.</p>
+    </div>
+
+    <section class="location-form-panel">
+
+        <div class="location-form-heading">
+            <h2>Weapon Information</h2>
+            <p>Enter the weapon's details below.</p>
+        </div>
+
+        <form asp-action="Create" method="post">
+
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+            <div class="location-form-group">
+                <label asp-for="Name">Weapon Name</label>
+                <input asp-for="Name" class="form-control" placeholder="Enter weapon name" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="location-form-group">
+                <label asp-for="WeaponType">Weapon Type</label>
+                <input asp-for="WeaponType" class="form-control" placeholder="Example: Pistol, Rifle, Shotgun" />
+                <span asp-validation-for="WeaponType" class="text-danger"></span>
+            </div>
+
+            <div class="location-form-group">
+                <label asp-for="Description">Description</label>
+                <textarea asp-for="Description"
+                          class="form-control location-description-input"
+                          placeholder="Describe this weapon..."></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="location-form-group">
+                <label asp-for="ImageUrl">Image URL</label>
+                <input asp-for="ImageUrl"
+                       class="form-control"
+                       placeholder="https://example.com/image.jpg" />
+                <small>Enter a direct URL to an image of the weapon.</small>
+                <span asp-validation-for="ImageUrl" class="text-danger"></span>
+            </div>
+
+            <div class="weapon-form-rating-section">
+                <div class="location-form-heading">
+                    <h2>Weapon Performance</h2>
+                    <p>Rate each attribute from 1 to 100.</p>
+                </div>
+
+                <div class="weapon-form-rating-grid">
+
+                    <div class="location-form-group">
+                        <label asp-for="DamageRating">Damage Rating</label>
+                        <input asp-for="DamageRating" type="number" min="1" max="100" class="form-control" />
+                        <span asp-validation-for="DamageRating" class="text-danger"></span>
+                    </div>
+
+                    <div class="location-form-group">
+                        <label asp-for="AccuracyRating">Accuracy Rating</label>
+                        <input asp-for="AccuracyRating" type="number" min="1" max="100" class="form-control" />
+                        <span asp-validation-for="AccuracyRating" class="text-danger"></span>
+                    </div>
+
+                    <div class="location-form-group">
+                        <label asp-for="FireRateRating">Fire Rate Rating</label>
+                        <input asp-for="FireRateRating" type="number" min="1" max="100" class="form-control" />
+                        <span asp-validation-for="FireRateRating" class="text-danger"></span>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="location-form-actions">
+                <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                <button type="submit" class="btn btn-primary">Add Weapon</button>
+            </div>
+
+        </form>
+
+    </section>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

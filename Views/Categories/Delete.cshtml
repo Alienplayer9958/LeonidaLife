@@ -1,0 +1,54 @@
+﻿@model LeonidaLife.Models.Category
+
+@{
+    ViewData["Title"] = "Delete Category";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/category-view.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/location-details.css" asp-append-version="true" />
+}
+
+<div class="categories-page">
+
+    <div class="location-form-header">
+        <span class="location-details-eyebrow">MANAGE LEONIDA</span>
+        <h1>Delete Category</h1>
+        <p>Review this category before confirming deletion.</p>
+    </div>
+
+    <section class="location-form-panel">
+
+        <div class="delete-warning">
+            <h2>Are you sure?</h2>
+            <p>This action will permanently delete this category.</p>
+        </div>
+
+        <div class="location-delete-details">
+
+            <div class="location-delete-item">
+                <span>CATEGORY NAME</span>
+                <strong>@Model.Name</strong>
+            </div>
+
+            <div class="location-delete-item">
+                <span>DESCRIPTION</span>
+                <p>@Model.Description</p>
+            </div>
+
+        </div>
+
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="CategoryID" />
+
+            <div class="location-form-actions">
+                <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                <button type="submit" class="btn btn-danger">
+                    Delete Category
+                </button>
+            </div>
+        </form>
+
+    </section>
+
+</div>

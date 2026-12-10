@@ -1,0 +1,139 @@
+﻿@model IEnumerable<LeonidaLife.Models.Weapon>
+
+@{
+    ViewData["Title"] = "Weapon Catalog";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/weapon-view.css" asp-append-version="true" />
+}
+
+<div class="weapons-page">
+
+    <section class="weapons-header">
+        <div>
+            <span class="weapons-eyebrow">LEONIDA ARSENAL</span>
+            <h1>Weapon <span>Catalog</span></h1>
+            <p>Explore the weapons and equipment found throughout Leonida.</p>
+        </div>
+
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a asp-action="Create" class="btn btn-primary">+ Add Weapon</a>
+        }
+        else
+        {
+            <span class="weapons-login-note">Log in to add weapons.</span>
+        }
+    </section>
+
+    <section class="weapons-content">
+
+        @if (Model.Any())
+        {
+            <div class="weapons-grid">
+
+                @foreach (var item in Model)
+                {
+                    <article class="weapon-card">
+
+                        <div class="weapon-card-image">
+                            @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
+                            {
+                                <img src="@item.ImageUrl" alt="@item.Name" />
+                            }
+                            else
+                            {
+                                <div class="weapon-image-placeholder">
+                                    <span>LEONIDA ARSENAL</span>
+                                    <strong>@item.Name</strong>
+                                </div>
+                            }
+
+                            <span class="weapon-type-badge">@item.WeaponType</span>
+                        </div>
+
+                        <div class="weapon-card-content">
+
+                            <span class="weapon-card-label">WEAPON PROFILE</span>
+                            <h2>@item.Name</h2>
+
+                            <p class="weapon-description">
+                                @item.Description
+                            </p>
+
+                            <div class="weapon-ratings">
+
+                                <div class="weapon-rating">
+                                    <div class="weapon-rating-heading">
+                                        <span>Damage</span>
+                                        <strong>@item.DamageRating / 100</strong>
+                                    </div>
+                                    <div class="weapon-rating-track">
+                                        <div class="weapon-rating-fill damage-fill"
+                                             style="width: @item.DamageRating%">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="weapon-rating">
+                                    <div class="weapon-rating-heading">
+                                        <span>Accuracy</span>
+                                        <strong>@item.AccuracyRating / 100</strong>
+                                    </div>
+                                    <div class="weapon-rating-track">
+                                        <div class="weapon-rating-fill accuracy-fill"
+                                             style="width: @item.AccuracyRating%">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="weapon-rating">
+                                    <div class="weapon-rating-heading">
+                                        <span>Fire Rate</span>
+                                        <strong>@item.FireRateRating / 100</strong>
+                                    </div>
+                                    <div class="weapon-rating-track">
+                                        <div class="weapon-rating-fill firerate-fill"
+                                             style="width: @item.FireRateRating%">
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="weapon-card-actions">
+
+                                <a asp-action="Details"
+                                   asp-route-id="@item.WeaponID"
+                                   class="weapon-details-link">
+                                    View Weapon →
+                                </a>
+
+                                @if (User.Identity?.IsAuthenticated == true)
+                                {
+                                    <div class="weapon-management-links">
+                                        <a asp-action="Edit" asp-route-id="@item.WeaponID">Edit</a>
+                                        <a asp-action="Delete" asp-route-id="@item.WeaponID">Delete</a>
+                                    </div>
+                                }
+
+                            </div>
+
+                        </div>
+
+                    </article>
+                }
+
+            </div>
+        }
+        else
+        {
+            <div class="weapon-empty-state">
+                <h2>No weapons in the catalog yet</h2>
+                <p>Weapons will appear here once they have been added.</p>
+            </div>
+        }
+
+    </section>
+</div>

@@ -1,0 +1,88 @@
+﻿@model IEnumerable<LeonidaLife.Models.Category>
+
+@{
+    ViewData["Title"] = "Explore Categories";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/category-view.css" asp-append-version="true" />
+}
+
+<div class="categories-page">
+
+    <section class="categories-header">
+        <div>
+            <span class="categories-eyebrow">DISCOVER LEONIDA</span>
+            <h1>Explore <span>Categories</span></h1>
+            <p>Browse the different types of destinations and experiences across Leonida.</p>
+        </div>
+
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a asp-action="Create" class="btn btn-primary">+ Add Category</a>
+        }
+        else
+        {
+            <span class="categories-login-note">You must be logged in to add categories.</span>
+        }
+    </section>
+
+    <section class="categories-content">
+
+        @if (Model.Any())
+        {
+            <div class="categories-grid">
+
+                @foreach (var item in Model)
+                {
+                    <article class="category-card">
+
+                        <div class="category-card-accent"></div>
+
+                        <div class="category-card-content">
+                            <span class="category-card-label">LEONIDA CATEGORY</span>
+
+                            <h2>@item.Name</h2>
+
+                            <p>
+                                @(string.IsNullOrWhiteSpace(item.Description)
+                                                        ? "Explore destinations in this category."
+                                                        : item.Description)
+                    </p>
+
+                            <div class="category-card-actions">
+                                <a asp-action="Details"
+                                   asp-route-id="@item.CategoryID"
+                                   class="category-details-link">
+                                    View Details →
+                                </a>
+
+                        @if (User.Identity?.IsAuthenticated == true)
+                                {
+                                    <div class="category-management-links">
+                                        <a asp-action="Edit"
+                                           asp-route-id="@item.CategoryID">Edit</a>
+
+                                        <a asp-action="Delete"
+                                           asp-route-id="@item.CategoryID">Delete</a>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+
+                    </article>
+                }
+
+            </div>
+        }
+        else
+        {
+            <div class="category-empty-state">
+                <h2>No categories yet</h2>
+                <p>Categories will appear here once they have been added.</p>
+            </div>
+        }
+
+    </section>
+
+</div>

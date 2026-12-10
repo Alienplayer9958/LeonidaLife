@@ -1,0 +1,70 @@
+﻿@model LeonidaLife.Models.LeonidaActivity
+
+@{
+    ViewData["Title"] = "Delete Activity";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/activity-view.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/location-details.css" asp-append-version="true" />
+}
+
+<div class="location-details-page">
+
+    <div class="location-form-header">
+        <span class="location-details-eyebrow">EXPERIENCE LEONIDA</span>
+        <h1>Delete Activity</h1>
+        <p>Review this activity before permanently removing it.</p>
+    </div>
+
+    <section class="location-form-panel">
+
+        <div class="delete-warning">
+            <h2>Are you sure?</h2>
+            <p>This action will permanently delete this activity. This cannot be undone.</p>
+        </div>
+
+        <div class="location-delete-details">
+
+            <div class="location-delete-item">
+                <span>ACTIVITY NAME</span>
+                <h3>@Model.Name</h3>
+            </div>
+
+            <div class="location-delete-item">
+                <span>DIFFICULTY</span>
+                <h3>@Model.Difficulty</h3>
+            </div>
+
+            <div class="location-delete-item">
+                <span>DESCRIPTION</span>
+                <p>@Model.Description</p>
+            </div>
+
+            <div class="location-delete-item">
+                <span>ASSOCIATED LOCATION</span>
+
+                @if (Model.Location != null)
+                {
+                    <h3>@Model.Location.Name</h3>
+                    <p>@Model.Location.Region</p>
+                }
+                else
+                {
+                    <p>No location assigned.</p>
+                }
+            </div>
+
+        </div>
+
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="ActivityID" />
+
+            <div class="location-form-actions">
+                <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                <button type="submit" class="btn btn-danger">Delete Activity</button>
+            </div>
+        </form>
+
+    </section>
+</div>

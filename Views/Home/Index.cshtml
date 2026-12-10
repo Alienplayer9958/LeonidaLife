@@ -1,0 +1,135 @@
+﻿@{
+    ViewData["Title"] = "Explore Leonida";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+}
+
+<div class="home-page">
+
+    <section class="hero-section">
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+
+            <span class="hero-eyebrow">
+                YOUR GUIDE TO THE SUNSHINE STATE
+            </span>
+
+            <h1>
+                WELCOME TO<br />
+                <span>LEONIDA</span>
+            </h1>
+
+            <p>
+                Explore the streets, discover hidden destinations,
+                and experience the world of GTA VI.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a asp-controller="Locations"
+                   asp-action="Index"
+                   class="btn btn-primary btn-lg">
+                    EXPLORE LOCATIONS
+                </a>
+
+                <a asp-controller="Weapons"
+                   asp-action="Index"
+                   class="btn btn-outline-light btn-lg">
+                    WEAPON CATALOG
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-location">
+            LEONIDA, USA
+        </div>
+
+    </section>
+
+    <section class="home-content container">
+
+        <div class="section-heading">
+            <span>DISCOVER THE WORLD</span>
+            <h2>EXPLORE LEONIDA</h2>
+            <p>
+                Your unofficial guide to everything worth discovering.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-3">
+                <a asp-controller="Locations"
+                   asp-action="Index"
+                   class="home-feature home-feature-locations">
+
+                    <div class="feature-number">01</div>
+                    <h3>LOCATIONS</h3>
+                    <p>
+                        Discover neighborhoods, landmarks,
+                        and destinations throughout Leonida.
+                    </p>
+                    <span>EXPLORE →</span>
+
+                </a>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <a asp-controller="Categories"
+                   asp-action="Index"
+                   class="home-feature home-feature-categories">
+
+                    <div class="feature-number">02</div>
+                    <h3>CATEGORIES</h3>
+                    <p>
+                        Browse the different types of places
+                        waiting to be discovered.
+                    </p>
+                    <span>EXPLORE →</span>
+
+                </a>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <a asp-controller="LeonidaActivities"
+                   asp-action="Index"
+                   class="home-feature home-feature-activities">
+
+                    <div class="feature-number">03</div>
+                    <h3>ACTIVITIES</h3>
+                    <p>
+                        Find activities and things to experience
+                        throughout the game world.
+                    </p>
+                    <span>EXPLORE →</span>
+
+                </a>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <a asp-controller="Weapons"
+                   asp-action="Index"
+                   class="home-feature home-feature-weapons">
+
+                    <div class="feature-number">04</div>
+                    <h3>WEAPONS</h3>
+                    <p>
+                        Browse the Leonida weapon catalog
+                        and compare weapon ratings.
+                    </p>
+                    <span>EXPLORE →</span>
+
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+</div>

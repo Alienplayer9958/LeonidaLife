@@ -1,0 +1,76 @@
+﻿@model LeonidaLife.Models.Location
+
+@{
+    ViewData["Title"] = "Delete Location";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/location-details.css" asp-append-version="true" />
+}
+
+<div class="location-details-page">
+
+    <div class="location-form-header">
+        <span class="location-details-eyebrow">MANAGE LEONIDA</span>
+        <h1>Delete Location</h1>
+        <p>Review the destination information before confirming deletion.</p>
+    </div>
+
+    <section class="location-form-panel delete-location-panel">
+
+        <div class="delete-warning">
+            <h2>Are you sure?</h2>
+            <p>This action will permanently delete this location.</p>
+        </div>
+
+        <div class="location-delete-details">
+
+            <div class="location-delete-item">
+                <span>LOCATION NAME</span>
+                <strong>@Model.Name</strong>
+            </div>
+
+            <div class="location-delete-item">
+                <span>DESCRIPTION</span>
+                <p>@Model.Description</p>
+            </div>
+
+            <div class="location-delete-row">
+
+                <div class="location-delete-item">
+                    <span>REGION</span>
+                    <strong>@Model.Region</strong>
+                </div>
+
+                <div class="location-delete-item">
+                    <span>CATEGORY</span>
+                    <strong>@(Model.Category?.Name ?? "Uncategorized")</strong>
+                </div>
+
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+            {
+                <div class="location-delete-item">
+                    <span>IMAGE PREVIEW</span>
+                    <img src="@Model.ImageUrl"
+                         alt="@Model.Name"
+                         class="location-delete-image" />
+                </div>
+            }
+
+        </div>
+
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="LocationID" />
+
+            <div class="location-form-actions">
+                <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                <button type="submit" class="btn btn-danger">
+                    Delete Location
+                </button>
+            </div>
+        </form>
+
+    </section>
+</div>

@@ -1,0 +1,99 @@
+﻿@model LeonidaLife.Models.Location
+
+@{
+    ViewData["Title"] = "Edit Location";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/location-details.css" asp-append-version="true" />
+}
+
+<div class="location-details-page">
+
+    <div class="location-form-header">
+        <span class="location-details-eyebrow">UPDATE LEONIDA</span>
+        <h1>Edit Location</h1>
+        <p>Update the information for this destination.</p>
+    </div>
+
+    <section class="location-form-panel">
+
+        <div class="location-form-heading">
+            <h2>Location Information</h2>
+            <p>Make your changes below and save when finished.</p>
+        </div>
+
+        <form asp-action="Edit" method="post">
+
+            <input type="hidden" asp-for="LocationID" />
+
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+            <div class="location-form-group">
+                <label asp-for="Name">Location Name</label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="location-form-group">
+                <label asp-for="Description">Description</label>
+                <textarea asp-for="Description"
+                          class="form-control location-description-input"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="location-form-row">
+
+                <div class="location-form-group">
+                    <label asp-for="Region">Region</label>
+                    <input asp-for="Region" class="form-control" />
+                    <span asp-validation-for="Region" class="text-danger"></span>
+                </div>
+
+                <div class="location-form-group">
+                    <label asp-for="CategoryID">Category</label>
+                    <select asp-for="CategoryID"
+                            class="form-select"
+                            asp-items="ViewBag.CategoryID">
+                        <option value="">Select a category</option>
+                    </select>
+                    <span asp-validation-for="CategoryID" class="text-danger"></span>
+                </div>
+
+            </div>
+
+            <div class="location-form-group">
+                <label asp-for="ImageUrl">Image URL</label>
+
+                <input asp-for="ImageUrl"
+                       class="form-control"
+                       placeholder="/images/citySkylineFromWater.jpg" />
+
+                <span asp-validation-for="ImageUrl" class="text-danger"></span>
+
+                <small>Paste a direct image URL for this destination.</small>
+
+                @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+                {
+                    <div class="location-edit-image-preview">
+                        <p>Current Image Preview</p>
+                        <img src="@Model.ImageUrl" alt="@Model.Name" />
+                    </div>
+                }
+            </div>
+
+            <div class="location-form-actions">
+                <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </div>
+
+        </form>
+
+    </section>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,88 @@
+﻿@model IEnumerable<LeonidaLife.Models.Favorite>
+
+@{
+    ViewData["Title"] = "My Favorites";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/favorite-view.css" asp-append-version="true" />
+}
+
+<div class="favorites-page">
+
+    <section class="favorites-header">
+        <span class="favorites-eyebrow">YOUR LEONIDA COLLECTION</span>
+        <h1>My Favorite Locations</h1>
+        <p>Keep track of the places you want to explore across Leonida.</p>
+
+        <a asp-action="Create" class="btn favorite-add-button">
+            + Add Favorite
+        </a>
+    </section>
+
+    @if (!Model.Any())
+    {
+        <section class="favorites-empty">
+            <div class="favorites-empty-icon">♡</div>
+            <h2>Your collection is waiting</h2>
+            <p>You haven't saved any locations yet. Start exploring Leonida and save the places you want to visit.</p>
+            <a asp-controller="Locations" asp-action="Index" class="btn favorite-add-button">
+                Explore Locations
+            </a>
+        </section>
+    }
+    else
+    {
+        <section class="favorites-table-panel">
+            <div class="favorites-table-heading">
+                <div>
+                    <h2>Saved Locations</h2>
+                    <p>@Model.Count() location(s) in your collection</p>
+                </div>
+                <span class="favorites-count">@Model.Count() SAVED</span>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table favorites-table">
+                    <thead>
+                        <tr>
+                            <th>LOCATION</th>
+                            <th>REGION</th>
+                            <th>CATEGORY</th>
+                            <th>DATE ADDED</th>
+                            <th class="text-end">ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var favorite in Model)
+                        {
+                            <tr>
+                                <td class="favorite-location-name">
+                                    @favorite.Location?.Name
+                                </td>
+                                <td>@favorite.Location?.Region</td>
+                                <td>
+                                    <span class="favorite-category">
+                                        @favorite.Location?.Category?.Name
+                                    </span>
+                                </td>
+                                <td>@favorite.DateAdded.ToShortDateString()</td>
+                                <td class="text-end">
+                                    <form asp-action="Delete"
+                                          asp-route-id="@favorite.FavoriteID"
+                                          method="post"
+                                          class="favorite-remove-form">
+                                        <button type="submit" class="btn favorite-remove-button">
+                                            Remove
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    }
+
+</div>

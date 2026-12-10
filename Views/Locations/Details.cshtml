@@ -1,0 +1,134 @@
+﻿@model LeonidaLife.Models.Location
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/location-details.css" asp-append-version="true" />
+}
+
+<div class="location-details-page">
+
+    <!-- HERO IMAGE -->
+    <section class="location-details-hero"
+             style="background-image: url('@(string.IsNullOrWhiteSpace(Model.ImageUrl) ? "/images/leonida-hero.jpg" : Model.ImageUrl)');">
+
+        <div class="location-details-overlay">
+            <span class="location-details-region">@Model.Region</span>
+
+            <h1>@Model.Name</h1>
+
+            <span class="location-details-category">
+                @(Model.Category?.Name ?? "Uncategorized")
+            </span>
+        </div>
+
+    </section>
+
+    <!-- LOCATION INFORMATION -->
+    <section class="location-details-content">
+
+        <div class="location-details-main">
+
+            <div class="location-details-heading">
+                <span class="location-details-eyebrow">DISCOVER LEONIDA</span>
+                <h2>About This Destination</h2>
+            </div>
+
+            <p class="location-details-description">
+                @Model.Description
+            </p>
+
+            <div class="location-details-facts">
+
+                <div class="location-fact">
+                    <span>REGION</span>
+                    <strong>@Model.Region</strong>
+                </div>
+
+                <div class="location-fact">
+                    <span>CATEGORY</span>
+                    <strong>@(Model.Category?.Name ?? "Uncategorized")</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RELATED ACTIVITIES -->
+        <div class="location-activities-panel">
+
+            <span class="location-details-eyebrow">THINGS TO DO</span>
+            <h2>Activities at This Location</h2>
+
+            @if (Model.Activities != null && Model.Activities.Any())
+            {
+                <div class="location-activities-list">
+
+                    @foreach (var activity in Model.Activities)
+                    {
+                        <article class="location-activity-card">
+
+                            @if (!string.IsNullOrWhiteSpace(activity.ImageUrl))
+                            {
+                                <div class="location-activity-image">
+                                    <img src="@activity.ImageUrl"
+                                         alt="@activity.Name"
+                                         loading="lazy" />
+                                </div>
+                            }
+
+                            <div class="location-activity-content">
+                                <h3>@activity.Name</h3>
+
+                                <p>@activity.Description</p>
+
+                                <span class="activity-difficulty">
+                                    Difficulty: @activity.Difficulty
+                                </span>
+
+                                <a asp-controller="LeonidaActivities"
+                                   asp-action="Details"
+                                   asp-route-id="@activity.ActivityID"
+                                   class="location-activity-link">
+                                    View Activity →
+                                </a>
+                            </div>
+
+                        </article>
+                    }
+
+                </div>
+            }
+            else
+            {
+                <p class="location-no-activities">
+                    No activities have been added for this destination yet.
+                </p>
+            }
+
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="location-details-actions">
+
+            <a asp-action="Index" class="btn btn-secondary">
+                ← Back to Locations
+            </a>
+
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-action="Edit"
+                   asp-route-id="@Model.LocationID"
+                   class="btn btn-primary">
+                    Edit Location
+                </a>
+            }
+
+        </div>
+
+    </section>
+
+</div>

@@ -1,0 +1,87 @@
+﻿@model LeonidaLife.Models.Weapon
+
+@{
+    ViewData["Title"] = "Delete Weapon";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/weapon-view.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/location-details.css" asp-append-version="true" />
+}
+
+<div class="location-details-page weapon-form-page">
+
+    <div class="location-form-header">
+        <span class="location-details-eyebrow">LEONIDA ARSENAL</span>
+        <h1>Delete Weapon</h1>
+        <p>Review this weapon before permanently removing it.</p>
+    </div>
+
+    <section class="location-form-panel">
+
+        <div class="delete-warning">
+            <h2>Are you sure?</h2>
+            <p>This action will permanently delete this weapon from the catalog.</p>
+        </div>
+
+        <div class="weapon-delete-preview">
+
+            @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+            {
+                <img src="@Model.ImageUrl" alt="@Model.Name" />
+            }
+            else
+            {
+                <div class="weapon-image-placeholder">
+                    <span>LEONIDA ARSENAL</span>
+                    <strong>@Model.Name</strong>
+                </div>
+            }
+
+        </div>
+
+        <div class="location-delete-details">
+
+            <div class="location-delete-item">
+                <span>WEAPON NAME</span>
+                <h3>@Model.Name</h3>
+            </div>
+
+            <div class="location-delete-item">
+                <span>WEAPON TYPE</span>
+                <h3>@Model.WeaponType</h3>
+            </div>
+
+            <div class="location-delete-item">
+                <span>DESCRIPTION</span>
+                <p>@Model.Description</p>
+            </div>
+
+            <div class="location-delete-item">
+                <span>DAMAGE RATING</span>
+                <h3>@Model.DamageRating / 100</h3>
+            </div>
+
+            <div class="location-delete-item">
+                <span>ACCURACY RATING</span>
+                <h3>@Model.AccuracyRating / 100</h3>
+            </div>
+
+            <div class="location-delete-item">
+                <span>FIRE RATE RATING</span>
+                <h3>@Model.FireRateRating / 100</h3>
+            </div>
+
+        </div>
+
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="WeaponID" />
+
+            <div class="location-form-actions">
+                <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                <button type="submit" class="btn btn-danger">Delete Weapon</button>
+            </div>
+        </form>
+
+    </section>
+</div>

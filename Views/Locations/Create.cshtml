@@ -1,0 +1,98 @@
+﻿@model LeonidaLife.Models.Location
+
+@{
+    ViewData["Title"] = "Add Location";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/location-details.css" asp-append-version="true" />
+}
+
+<div class="location-details-page">
+
+    <div class="location-form-header">
+        <span class="location-details-eyebrow">EXPAND YOUR EXPLORATION</span>
+        <h1>Add a New Destination</h1>
+        <p>Add another place for the Leonida community to discover.</p>
+    </div>
+
+    <section class="location-form-panel">
+
+        <div class="location-form-heading">
+            <h2>Location Information</h2>
+            <p>Fill in the details about this destination.</p>
+        </div>
+
+        <form asp-action="Create" method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="alert alert-danger"></div>
+
+            <div class="location-form-group">
+                <label asp-for="Name">Location Name</label>
+                <input asp-for="Name"
+                       class="form-control"
+                       placeholder="Example: Vice City Beach" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="location-form-group">
+                <label asp-for="Description">Description</label>
+                <textarea asp-for="Description"
+                          class="form-control location-description-input"
+                          placeholder="Describe this destination..."></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="location-form-row">
+
+                <div class="location-form-group">
+                    <label asp-for="Region">Region</label>
+                    <input asp-for="Region"
+                           class="form-control"
+                           placeholder="Example: Vice City" />
+                    <span asp-validation-for="Region" class="text-danger"></span>
+                </div>
+
+                <div class="location-form-group">
+                    <label asp-for="CategoryID">Category</label>
+                    <select asp-for="CategoryID"
+                            class="form-select"
+                            asp-items="ViewBag.CategoryID">
+                        <option value="">Select a category</option>
+                    </select>
+                    <span asp-validation-for="CategoryID" class="text-danger"></span>
+                </div>
+
+            </div>
+
+            <div class="location-form-group">
+                <label asp-for="ImageUrl">Image URL</label>
+                <input asp-for="ImageUrl"
+                       class="form-control"
+                       placeholder="https://example.com/location-image.jpg" />
+                <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                <small>Paste a direct image URL for this destination.</small>
+            </div>
+
+            <div class="location-form-actions">
+                <a asp-action="Index" class="btn btn-secondary">
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn btn-primary">
+                    Create Location
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

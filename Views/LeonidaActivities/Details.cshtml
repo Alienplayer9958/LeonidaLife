@@ -1,0 +1,94 @@
+﻿@model LeonidaLife.Models.LeonidaActivity
+
+@{
+    ViewData["Title"] = "Activity Details";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/activity-view.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/location-details.css" asp-append-version="true" />
+}
+
+<div class="location-details-page activity-details-page">
+
+    <div class="location-form-header">
+        <span class="location-details-eyebrow">EXPERIENCE LEONIDA</span>
+        <h1>@Model.Name</h1>
+        <p>Explore the details of this Leonida experience.</p>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+    {
+        <div class="activity-featured-image">
+            <img src="@Model.ImageUrl"
+                 alt="@Model.Name" />
+        </div>
+    }
+    else
+    {
+        <div class="activity-featured-image activity-featured-placeholder">
+            <span>LEONIDA EXPERIENCE</span>
+        </div>
+    }
+
+    <section class="location-form-panel">
+
+        <div class="location-form-heading">
+            <h2>Activity Overview</h2>
+            <p>Everything you need to know about this experience.</p>
+        </div>
+
+        <div class="activity-details-information">
+
+            <div class="activity-details-item">
+                <span>ACTIVITY NAME</span>
+                <h3>@Model.Name</h3>
+            </div>
+
+            <div class="activity-details-item">
+                <span>DIFFICULTY</span>
+                <h3>@Model.Difficulty</h3>
+            </div>
+
+            <div class="activity-details-item activity-details-description">
+                <span>DESCRIPTION</span>
+                <p>@Model.Description</p>
+            </div>
+
+            <div class="activity-details-item">
+                <span>ASSOCIATED LOCATION</span>
+
+                @if (Model.Location != null)
+                {
+                    <h3>@Model.Location.Name</h3>
+                    <p>@Model.Location.Region</p>
+                    <a asp-controller="Locations"
+                       asp-action="Details"
+                       asp-route-id="@Model.LocationID"
+                       class="activity-location-link">
+                        Explore Location →
+                    </a>
+                }
+                else
+                {
+                    <p>No location has been assigned to this activity.</p>
+                }
+            </div>
+
+        </div>
+
+        <div class="location-form-actions">
+            <a asp-action="Index" class="btn btn-secondary">Back to Activities</a>
+
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-action="Edit"
+                   asp-route-id="@Model.ActivityID"
+                   class="btn btn-primary">
+                    Edit Activity
+                </a>
+            }
+        </div>
+
+    </section>
+</div>

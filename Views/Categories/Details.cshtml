@@ -1,0 +1,92 @@
+﻿@model LeonidaLife.Models.Category
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/category-view.css" asp-append-version="true" />
+}
+
+<div class="categories-page">
+
+    <section class="category-details-header">
+        <span class="categories-eyebrow">DISCOVER LEONIDA</span>
+        <h1>@Model.Name</h1>
+        <p>
+            @(string.IsNullOrWhiteSpace(Model.Description)
+                        ? "Explore destinations belonging to this category."
+                        : Model.Description)
+        </p>
+    </section>
+
+    <section class="category-details-panel">
+
+        <div class="category-details-heading">
+            <div>
+                <span class="category-card-label">CATEGORY OVERVIEW</span>
+                <h2>About This Category</h2>
+            </div>
+        </div>
+
+        <div class="category-details-information">
+            <div class="category-detail-item">
+                <span>CATEGORY NAME</span>
+                <strong>@Model.Name</strong>
+            </div>
+
+            <div class="category-detail-item">
+                <span>DESCRIPTION</span>
+                <p>@Model.Description</p>
+            </div>
+        </div>
+
+        <div class="category-associated-locations">
+            <span class="category-card-label">EXPLORE THE WORLD</span>
+            <h2>Locations in This Category</h2>
+
+            @if (Model.Locations != null && Model.Locations.Any())
+            {
+                <div class="category-location-list">
+                    @foreach (var location in Model.Locations)
+                    {
+                        <article class="category-location-item">
+                            <div>
+                                <h3>@location.Name</h3>
+                                <span>@location.Region</span>
+                            </div>
+
+                            <a asp-controller="Locations"
+                               asp-action="Details"
+                               asp-route-id="@location.LocationID">
+                                Explore →
+                            </a>
+                        </article>
+                    }
+                </div>
+            }
+            else
+            {
+                <p class="category-no-locations">
+                    No locations have been added to this category yet.
+                </p>
+            }
+        </div>
+
+        <div class="category-details-actions">
+            <a asp-action="Index" class="btn btn-secondary">← Back to Categories</a>
+
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-action="Edit"
+                   asp-route-id="@Model.CategoryID"
+                   class="btn btn-primary">
+                    Edit Category
+                </a>
+            }
+        </div>
+
+    </section>
+
+</div>
+

@@ -1,0 +1,375 @@
+
+/* =====================================
+   LEONIDA LIFE - GLOBAL STYLES
+===================================== */
+
+:root {
+    /* Main Leonida colors */
+    --sunset-orange: #FF9B75;
+    --vice-pink: #F47DB5;
+    --tropical-aqua: #65D6D0;
+    --ocean-blue: #A9DCE8;
+    --warm-sand: #F7DCA5;
+    --soft-cream: #F8EDE3;
+    /* Dark accent colors */
+    --deep-purple: #302638;
+    --muted-purple: #493449;
+    --charcoal-blue: #202B35;
+    /* Interface colors */
+    --background: #F8EDE3;
+    --surface: #FFFFFF;
+    --surface-alt: #FFF4EB;
+    --primary: #F47DB5;
+    --secondary: #65D6D0;
+    --accent: #FF9B75;
+    /* Text */
+    --text: #302638;
+    --text-muted: #746675;
+    --text-light: #F8EDE3;
+    /* Borders and shadows */
+    --border: #EAD8D5;
+    --shadow: 0 4px 15px rgba(48, 38, 56, 0.10);
+}
+
+html {
+    min-height: 100%;
+    position: relative;
+}
+
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+main {
+    flex: 1;
+}
+
+
+/* NAVIGATION */
+
+.leonida-navbar {
+    background-color: var(--deep-purple);
+    border-bottom: 3px solid var(--sunset-orange);
+    padding: 16px 0;
+    box-shadow: var(--shadow);
+}
+
+.leonida-brand {
+    color: var(--soft-cream) !important;
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+    .leonida-brand span {
+        color: var(--sunset-orange);
+    }
+
+.leonida-navbar .nav-link {
+    color: var(--soft-cream);
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0 5px;
+    transition: color 0.2s ease;
+}
+
+    .leonida-navbar .nav-link:hover {
+        color: var(--tropical-aqua);
+    }
+
+.navbar-toggler {
+    border-color: var(--sunset-orange);
+}
+
+.navbar-toggler-icon {
+    filter: invert(1);
+}
+
+.login-navigation {
+    color: var(--soft-cream);
+}
+
+    .login-navigation a {
+        color: var(--tropical-aqua);
+        text-decoration: none;
+        margin-left: 10px;
+    }
+
+        .login-navigation a:hover {
+            color: var(--vice-pink);
+        }
+/* MAIN CONTENT */
+
+main {
+    flex: 1;
+    width: 100%;
+}
+
+.container {
+    max-width: 1350px;
+}
+
+/* HEADINGS */
+
+h1, h2, h3, h4 {
+    color: var(--text);
+    font-weight: 800;
+}
+
+h1 {
+    margin-bottom: 25px;
+}
+
+
+/* PANELS AND CARDS */
+
+.leonida-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .leonida-card:hover {
+        border-color: var(--vice-pink);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 22px rgba(48, 38, 56, 0.14);
+    }
+
+/* BUTTONS */
+
+.btn-primary {
+    background-color: var(--vice-pink);
+    border-color: var(--vice-pink);
+    color: var(--deep-purple);
+    font-weight: 800;
+    border-radius: 8px;
+    padding: 9px 18px;
+}
+
+    .btn-primary:hover,
+    .btn-primary:focus {
+        background-color: var(--sunset-orange);
+        border-color: var(--sunset-orange);
+        color: var(--deep-purple);
+    }
+
+.btn-secondary {
+    background-color: var(--tropical-aqua);
+    border-color: var(--tropical-aqua);
+    color: var(--deep-purple);
+    font-weight: 700;
+}
+
+    .btn-secondary:hover,
+    .btn-secondary:focus {
+        background-color: var(--ocean-blue);
+        border-color: var(--ocean-blue);
+        color: var(--deep-purple);
+    }
+
+.btn-outline-primary {
+    color: #B94E83;
+    border-color: var(--vice-pink);
+    font-weight: 700;
+}
+
+    .btn-outline-primary:hover,
+    .btn-outline-primary:focus {
+        background-color: var(--vice-pink);
+        border-color: var(--vice-pink);
+        color: var(--deep-purple);
+    }
+
+/* FORMS */
+
+.form-control,
+.form-select {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+    .form-control:focus,
+    .form-select:focus {
+        background-color: var(--surface);
+        border-color: var(--tropical-aqua);
+        color: var(--text);
+        box-shadow: 0 0 0 0.2rem rgba(101, 214, 208, 0.25);
+    }
+
+    .form-control::placeholder {
+        color: var(--text-muted);
+        opacity: 0.8;
+    }
+
+.form-label {
+    color: var(--deep-purple);
+    font-weight: 700;
+}
+
+/* TABLES */
+
+.table {
+    color: var(--text);
+    border-color: var(--border);
+    background-color: var(--surface);
+    vertical-align: middle;
+}
+
+    .table th {
+        color: var(--deep-purple);
+        background-color: var(--ocean-blue);
+        font-weight: 800;
+        border-color: var(--border);
+    }
+
+    .table td {
+        color: var(--text);
+        border-color: var(--border);
+    }
+
+    .table a {
+        color: #279D9A;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .table a:hover {
+            color: #B94E83;
+            text-decoration: underline;
+        }
+
+/* FOOTER */
+
+.leonida-footer {
+    background-color: var(--deep-purple);
+    border-top: 3px solid var(--sunset-orange);
+    padding: 25px 15px;
+    margin-top: 60px;
+}
+
+    .leonida-footer p {
+        color: var(--sunset-orange);
+        font-weight: 900;
+        letter-spacing: 3px;
+        margin-bottom: 5px;
+    }
+
+    .leonida-footer span {
+        color: var(--soft-cream);
+        font-size: 12px;
+    }
+
+/* LINKS */
+
+a {
+    transition: color 0.2s ease;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 991px) {
+    .leonida-navbar .nav-link {
+        padding: 10px 0;
+    }
+
+    .login-navigation {
+        padding: 10px 0;
+    }
+}
+
+/* AUTHENTICATION NAVIGATION */
+
+.auth-navigation {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.auth-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 17px;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+/* REGISTER */
+
+.auth-register {
+    background-color: var(--sunset-orange);
+    color: var(--deep-purple);
+    border: 2px solid var(--sunset-orange);
+}
+
+    .auth-register:hover {
+        background-color: var(--vice-pink);
+        border-color: var(--vice-pink);
+        color: var(--deep-purple);
+    }
+
+/* LOGIN */
+
+.auth-login {
+    background-color: transparent;
+    color: var(--tropical-aqua);
+    border: 2px solid var(--tropical-aqua);
+}
+
+    .auth-login:hover {
+        background-color: var(--tropical-aqua);
+        color: var(--deep-purple);
+    }
+
+/* ACCOUNT GREETING */
+
+.auth-account {
+    color: var(--soft-cream);
+    border: 2px solid transparent;
+}
+
+    .auth-account:hover {
+        color: var(--tropical-aqua);
+    }
+
+/* LOGOUT */
+
+.auth-logout {
+    background-color: transparent;
+    color: var(--vice-pink);
+    border: 2px solid var(--vice-pink);
+}
+
+    .auth-logout:hover {
+        background-color: var(--vice-pink);
+        color: var(--deep-purple);
+    }
+
+.auth-navigation .form-inline {
+    margin: 0;
+}
+
+@media (max-width: 991px) {
+    .auth-navigation {
+        align-items: flex-start;
+        margin-top: 12px;
+    }
+}
